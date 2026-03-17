@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const studio_controller_1 = require("./studio.controller");
+const auth_middleware_1 = require("../../middlewares/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.protect);
+router.use((0, auth_middleware_1.restrictTo)('retailer', 'admin'));
+router.post('/banner', studio_controller_1.StudioController.generateBanner);
+router.post('/ab-tests', studio_controller_1.StudioController.generateABTests);
+exports.default = router;

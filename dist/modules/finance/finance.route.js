@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const finance_controller_1 = require("./finance.controller");
+const auth_middleware_1 = require("../../middlewares/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.protect);
+router.use((0, auth_middleware_1.restrictTo)('retailer', 'admin'));
+router.post('/expenses', finance_controller_1.FinanceController.addExpense);
+router.get('/expenses', finance_controller_1.FinanceController.getExpenses);
+router.get('/income-statement', finance_controller_1.FinanceController.getIncomeStatement);
+router.get('/cfo-advice', finance_controller_1.FinanceController.getCFOAdvice);
+exports.default = router;

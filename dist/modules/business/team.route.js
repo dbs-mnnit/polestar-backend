@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const team_controller_1 = require("./team.controller");
+const auth_middleware_1 = require("../../middlewares/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.protect);
+router.post('/invite', (0, auth_middleware_1.restrictTo)('retailer', 'admin'), team_controller_1.TeamController.inviteMember);
+router.post('/accept', team_controller_1.TeamController.acceptInvitation);
+exports.default = router;

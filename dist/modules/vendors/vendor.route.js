@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const vendor_controller_1 = require("./vendor.controller");
+const auth_middleware_1 = require("../../middlewares/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.protect);
+router.use((0, auth_middleware_1.restrictTo)('retailer', 'admin'));
+router.post('/', vendor_controller_1.VendorController.addVendor);
+router.get('/', vendor_controller_1.VendorController.getVendors);
+router.post('/purchase-orders', vendor_controller_1.VendorController.createPurchaseOrder);
+router.get('/purchase-orders', vendor_controller_1.VendorController.getPurchaseOrders);
+exports.default = router;

@@ -1,0 +1,16 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const templates_controller_1 = require("./templates.controller");
+const validate_middleware_1 = require("../../middlewares/validate.middleware");
+const templates_validator_1 = require("./templates.validator");
+const auth_middleware_1 = require("../../middlewares/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.protect);
+router.use((0, auth_middleware_1.restrictTo)('retailer', 'admin'));
+router.post('/', (0, validate_middleware_1.validate)(templates_validator_1.createTemplateSchema), templates_controller_1.TemplatesController.createTemplate);
+router.get('/', templates_controller_1.TemplatesController.getTemplates);
+router.get('/:id', templates_controller_1.TemplatesController.getTemplateById);
+router.patch('/:id', (0, validate_middleware_1.validate)(templates_validator_1.updateTemplateSchema), templates_controller_1.TemplatesController.updateTemplate);
+router.delete('/:id', templates_controller_1.TemplatesController.deleteTemplate);
+exports.default = router;

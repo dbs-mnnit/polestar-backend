@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const subscriptions_controller_1 = require("./subscriptions.controller");
+const validate_middleware_1 = require("../../middlewares/validate.middleware");
+const subscriptions_validator_1 = require("./subscriptions.validator");
+const auth_middleware_1 = require("../../middlewares/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.protect);
+router.use((0, auth_middleware_1.restrictTo)('retailer', 'admin'));
+router.get('/', subscriptions_controller_1.SubscriptionsController.getSubscription);
+router.post('/upgrade', (0, validate_middleware_1.validate)(subscriptions_validator_1.upgradeSubscriptionSchema), subscriptions_controller_1.SubscriptionsController.upgradeSubscription);
+router.post('/cancel', subscriptions_controller_1.SubscriptionsController.cancelSubscription);
+exports.default = router;
